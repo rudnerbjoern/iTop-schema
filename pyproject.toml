@@ -8,15 +8,15 @@ version = "0.1.0"
 description = "Tools for combining and validating iTop XML schemas"
 requires-python = ">=3.14"
 dependencies = [
-    "lxml>=6.1.1",
+    "lxml>=6.2.1",
 ]
 
 [project.optional-dependencies]
 test = [
-    "pyright>=1.1.411",
-    "pytest>=9.1.1",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.15.22",
+    "ruff>=0.17.7",
     "types-lxml>=2026.2.16",
 ]
 
