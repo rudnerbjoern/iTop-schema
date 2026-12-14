@@ -24,6 +24,10 @@ def test_latest_public_schema_targets_configured_release(
         "/xs:schema/xs:include/@schemaLocation",
         namespaces={"xs": "http://www.w3.org/2001/XMLSchema"},
     ) == [f"{latest_version}/itop_design.xsd"]
+    validate_xml(
+        repository_root / "itop_design.xsd",
+        repository_root / "tests" / "fixtures" / latest_version / "datamodel.must-validate.xml",
+    )
 
 
 def test_versioned_public_schema_compiles(

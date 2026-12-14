@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3">
+    <classes>
+        <class id="Server" _delta="must_exist">
+            <properties>
+                <style>
+                    <icon _delta="redefine">images/custom.svg</icon>
+                </style>
+            </properties>
+        </class>
+    </classes>
+</itop_design>

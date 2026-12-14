@@ -20,8 +20,11 @@ KNOWN_LIMITATIONS = [
 
 
 @pytest.mark.parametrize("xml_path", VALID_USE_CASES, ids=lambda path: path.stem)
-def test_3_3_schema_accepts_valid_use_case(repository_root: Path, xml_path: Path) -> None:
-    validate_xml(repository_root / "3.3" / "itop_design.xsd", xml_path)
+@pytest.mark.parametrize("schema_path", ["3.3/itop_design.xsd", "dist/3.3/itop_design.xsd"])
+def test_3_3_schema_accepts_valid_use_case(
+    repository_root: Path, xml_path: Path, schema_path: str
+) -> None:
+    validate_xml(repository_root / schema_path, xml_path)
 
 
 @pytest.mark.parametrize("xml_path", INVALID_USE_CASES, ids=lambda path: path.stem)

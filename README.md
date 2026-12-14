@@ -19,11 +19,11 @@ model is imported into iTop.
 
 ## Quick start
 
-Validate an iTop 3.2 data model with `xmllint`:
+Validate an iTop 3.3 data model with `xmllint`:
 
 ```bash
 xmllint --noout \
-  --schema https://rudnerbjoern.github.io/iTop-schema/3.2/itop_design.xsd \
+  --schema https://rudnerbjoern.github.io/iTop-schema/3.3/itop_design.xsd \
   datamodel.my-module.xml
 ```
 
@@ -31,25 +31,24 @@ For IDE validation, reference the same versioned schema in the data model:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<itop_design version="3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:noNamespaceSchemaLocation="https://rudnerbjoern.github.io/iTop-schema/3.2/itop_design.xsd">
+<itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://rudnerbjoern.github.io/iTop-schema/3.3/itop_design.xsd">
 ```
 
 ## Supported versions
 
 | Version | Status                  | Schema                             |
 | ------- | ----------------------- | ---------------------------------- |
-| Latest  | Currently points to 3.2 | [Latest endpoint][latest-schema]   |
-| 3.2     | Supported               | [Version 3.2 endpoint][schema-3-2] |
-| 3.3     | In development          | Not published                      |
+| Latest  | Currently points to 3.3 | [Latest endpoint][latest-schema]   |
+| 3.3     | Supported (STS)         | [Version 3.3 endpoint][schema-3-3] |
+| 3.2     | Supported (LTS)         | [Version 3.2 endpoint][schema-3-2] |
 
 The `Latest` endpoint follows the release configured by this project and may
 change to a newer iTop STS or LTS version. Use a versioned URL when validation
 must remain reproducible across future releases.
 
-iTop 3.2 LTS was released in August 2024. See the corresponding
-[schema changes](https://www.itophub.io/wiki/page?id=latest:customization:xml_reference#version_32)
-in the iTop documentation.
+If your data model declares `<itop_design version="3.2">` and uses the
+unversioned URL, switch its schema URL to the [3.2 endpoint][schema-3-2].
 
 The project remains at an early stage. The schemas are incomplete, and some
 iTop data model constructs are not represented correctly yet. See the
@@ -93,10 +92,10 @@ The versioned files such as `3.2/itop_design.xsd` are the published schema
 entry points and can reference additional XSD files from the same version
 directory.
 
-The generated files below [`dist/`](dist/) are self-contained: all local
-`xs:include` references have already been merged. Download
-[`dist/3.2/itop_design.xsd`](dist/3.2/itop_design.xsd) when validation must work
-without network access or accompanying schema files.
+For offline validation, download the self-contained schema for your data model
+version. Both [`dist/3.3/itop_design.xsd`](dist/3.3/itop_design.xsd) and
+[`dist/3.2/itop_design.xsd`](dist/3.2/itop_design.xsd) include all local schema
+definitions.
 
 > [!WARNING]
 > A data model containing an `xml-model` processing instruction may not be
@@ -175,3 +174,4 @@ Special thanks to:
 
 [latest-schema]: https://rudnerbjoern.github.io/iTop-schema/itop_design.xsd
 [schema-3-2]: https://rudnerbjoern.github.io/iTop-schema/3.2/itop_design.xsd
+[schema-3-3]: https://rudnerbjoern.github.io/iTop-schema/3.3/itop_design.xsd

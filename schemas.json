@@ -1,9 +1,8 @@
 {
-    "latest": "3.2",
+    "latest": "3.3",
     "supported": [
-        "3.2"
-    ],
-    "development": [
+        "3.2",
         "3.3"
-    ]
+    ],
+    "development": []
 }
