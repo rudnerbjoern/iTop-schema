@@ -3207,7 +3207,11 @@
           <xs:element name="rank" type="alteredFloat" minOccurs="0"/>
           <xs:element name="enable_admin_only" type="zeroOrOneEnumeration" minOccurs="0"/>
           <xs:element name="parent" type="alteredString" minOccurs="0"/>
-          <xs:element name="template_file" type="alteredString" minOccurs="0"/>
+          <xs:element name="template_file" type="alteredString" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>iTop 3.3 ignores this value. Omit template_file from new 3.3 data models.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
           <xs:element name="enable_class" type="alteredString" minOccurs="0"/>
           <xs:element name="enable_action" type="MenuEnableActionEnumeration" minOccurs="0"/>
           <xs:element name="enable_permission" type="MenuEnablePermissionEnumeration" minOccurs="0" default="UR_ALLOWED_YES"/>
