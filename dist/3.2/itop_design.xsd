@@ -116,15 +116,7 @@
                     <xs:element name="imports" minOccurs="0">
                       <xs:complexType>
                         <xs:sequence minOccurs="0" maxOccurs="unbounded">
-                          <xs:element name="import">
-                            <xs:complexType>
-                              <xs:simpleContent>
-                                <xs:extension base="xs:anySimpleType">
-                                  <xs:attributeGroup ref="alteredIdNode"/>
-                                </xs:extension>
-                              </xs:simpleContent>
-                            </xs:complexType>
-                          </xs:element>
+                          <xs:element name="import" type="alteredIdString"/>
                         </xs:sequence>
                       </xs:complexType>
                     </xs:element>
@@ -147,7 +139,13 @@
           </xs:annotation>
           <xs:complexType>
             <xs:sequence minOccurs="0" maxOccurs="unbounded">
-              <xs:element name="constant" type="alteredIdString"/>
+              <xs:element name="constant" type="constantValue">
+                <!-- Only constants require an id; action parameters share their xsi:types. -->
+                <xs:key name="constantId">
+                  <xs:selector xpath="."/>
+                  <xs:field xpath="@id"/>
+                </xs:key>
+              </xs:element>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -872,7 +870,7 @@
       <xs:element name="imports" minOccurs="0">
         <xs:complexType>
           <xs:sequence minOccurs="0" maxOccurs="unbounded">
-            <xs:element name="import"/>
+            <xs:element name="import" type="alteredIdString"/>
           </xs:sequence>
           <xs:attributeGroup ref="alteredNode"/>
         </xs:complexType>
@@ -921,6 +919,11 @@
     </xs:all>
     <xs:attribute name="id" type="xs:string" use="required"/>
     <xs:attributeGroup ref="alteredNode"/>
+  </xs:complexType>
+  <xs:complexType name="portal">
+    <xs:complexContent>
+      <xs:extension base="moduleDesignNode"/>
+    </xs:complexContent>
   </xs:complexType>
   <xs:complexType name="moduleDesignNode">
     <xs:all>
@@ -1467,63 +1470,95 @@
     </xs:complexContent>
   </xs:complexType>
   <!-- ########################### /Stimuli ########################### -->
-  <!-- ########################### action parameters ########################### -->
-  <xs:simpleType name="string">
+  <!-- ########################### constants and action parameters ########################### -->
+  <xs:complexType name="constantValue">
+    <xs:simpleContent>
+      <xs:extension base="xs:anySimpleType">
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attributeGroup ref="alteredNode"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="emptyConstantValue">
     <xs:annotation>
-      <xs:documentation>iTop-specific alias for xs:string.</xs:documentation>
+      <xs:documentation>Empty numeric and boolean constants compile to null.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:string"/>
+    <xs:restriction base="xs:string">
+      <xs:length value="0"/>
+    </xs:restriction>
   </xs:simpleType>
+  <xs:complexType name="string">
+    <xs:simpleContent>
+      <xs:extension base="constantValue"/>
+    </xs:simpleContent>
+  </xs:complexType>
   <xs:simpleType name="int">
     <xs:annotation>
       <xs:documentation>iTop-specific alias for xs:integer.</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:integer"/>
   </xs:simpleType>
-  <xs:simpleType name="integer">
-    <xs:annotation>
-      <xs:documentation>iTop-specific alias for xs:integer.</xs:documentation>
-    </xs:annotation>
-    <xs:restriction base="xs:integer"/>
-  </xs:simpleType>
+  <xs:complexType name="integer">
+    <xs:simpleContent>
+      <xs:restriction base="constantValue">
+        <xs:simpleType>
+          <xs:union memberTypes="xs:integer emptyConstantValue"/>
+        </xs:simpleType>
+      </xs:restriction>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="bool">
+    <xs:simpleContent>
+      <xs:restriction base="constantValue">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="true"/>
+            <xs:enumeration value="false"/>
+            <xs:enumeration value=""/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:restriction>
+    </xs:simpleContent>
+  </xs:complexType>
   <xs:simpleType name="boolean">
     <xs:annotation>
       <xs:documentation>iTop-specific alias for xs:boolean.</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:boolean"/>
   </xs:simpleType>
-  <xs:simpleType name="float">
-    <xs:annotation>
-      <xs:documentation>iTop-specific alias for xs:float.</xs:documentation>
-    </xs:annotation>
-    <xs:restriction base="xs:float"/>
-  </xs:simpleType>
+  <xs:complexType name="float">
+    <xs:simpleContent>
+      <xs:restriction base="constantValue">
+        <xs:simpleType>
+          <xs:union memberTypes="xs:float emptyConstantValue"/>
+        </xs:simpleType>
+      </xs:restriction>
+    </xs:simpleContent>
+  </xs:complexType>
   <xs:simpleType name="reference">
     <xs:annotation>
       <xs:documentation>iTop-specific alias for a string representing an object reference.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="string"/>
+    <xs:restriction base="xs:string"/>
   </xs:simpleType>
   <xs:simpleType name="attcode">
     <xs:annotation>
       <xs:documentation>iTop-specific alias for a string representing an attribute code.</xs:documentation>
     </xs:annotation>
-    <xs:restriction base="string"/>
+    <xs:restriction base="xs:string"/>
   </xs:simpleType>
-  <xs:simpleType name="variables">
-    <xs:annotation>
-      <xs:documentation>iTop-specific alias for a string containing variable placeholders or expressions.</xs:documentation>
-    </xs:annotation>
-    <xs:restriction base="string"/>
-  </xs:simpleType>
-  <xs:complexType name="utilities">
+  <!-- ########################### /constants and action parameters ########################### -->
+  <!-- SCSS imports under branding/themes and branding/themes_common -->
+  <xs:complexType name="variables">
     <xs:simpleContent>
-      <xs:extension base="xs:string">
-        <xs:attribute name="id" type="xs:string" use="required"/>
-      </xs:extension>
+      <xs:extension base="alteredIdString"/>
     </xs:simpleContent>
   </xs:complexType>
-  <!-- ########################### /action parameters ########################### -->
+  <xs:complexType name="utilities">
+    <xs:simpleContent>
+      <xs:extension base="alteredIdString"/>
+    </xs:simpleContent>
+  </xs:complexType>
   <!-- ##################################################################
          ########################### Attributes ###########################
          ################################################################## -->

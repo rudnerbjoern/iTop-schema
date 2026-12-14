@@ -15,47 +15,21 @@ the element when converting a 3.2 data model. See the iTop 3.3
 [menu compiler](https://github.com/Combodo/iTop/blob/3.3.0/setup/compiler.class.inc.php#L2505-L2507)
 and [format converter](https://github.com/Combodo/iTop/blob/3.3.0/setup/itopdesignformat.class.inc.php#L1006-L1023).
 
-## Required elements
+## Required elements in delta files
 
-Some elements are required only in specific scenarios, such as `_define`.
-These conditional requirements are not currently validated.
-
-## `constants/constant`
-
-```xml
-<itop_design>
-    <constants>
-        <constant id="id-here" xsi:type="string">content here</constant>
-    </constants>
-</itop_design>
-```
-
-Returns this error:
-
-> **cvc-type.3.1.1**: Element 'constant' is a simple type, so it cannot have
-> attributes. However, the attribute, 'id' was found.
-
-## `module_designs/module_design`
-
-```xml
-<itop_design>
-    <module_designs>
-        <module_design id="itop-portal" xsi:type="portal"/>
-    </module_designs>
-</itop_design>
-```
-
-Returns this error:
-
-> **cvc-elt.4.2**: Cannot resolve 'portal' to a type definition for element
-> 'module_design'.
+iTop evaluates mandatory class properties on the merged data model.
+A new class introduced with `_delta="define"` supplies its definition.
+An extension using `_delta="must_exist"` can add a field to an existing class
+and rely on the parent and properties supplied by another module. The XSD
+validates one file at a time. Use the iTop compiler to check the assembled
+model. See the [XML reference](https://www.itophub.io/wiki/page?id=3_3_0:customization:xml_reference#principles).
 
 ## `module_designs/module_design/bricks/brick`
 
 ```xml
-<itop_design>
+<itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <module_designs>
-        <module_design id="some-id">
+        <module_design id="itop-portal" xsi:type="portal">
             <bricks>
                 <brick id="cis-for-portal-user" xsi:type="Combodo\iTop\Portal\Brick\ManageBrick">
                     <!-- brick content -->
@@ -72,26 +46,7 @@ Returns this error:
 > 'Combodo\iTop\Portal\Brick\ManageBrick' of attribute 'xsi:type' on element
 > 'brick' is not valid with respect to its type, 'QName'.
 
-## `branding/themes/theme/imports/import`
-
-```xml
-<itop_design>
-    <branding>
-        <themes>
-            <theme id="theme-id">
-                <imports>
-                    <import id="import-id" xsi:type="variables">import-file</import>
-                </imports>
-            </theme>
-        </themes>
-    </branding>
-</itop_design>
-```
-
-Returns these errors:
-
-> **cvc-elt.4.3**: Type 'variables' is not validly derived from the type
-> definition of element 'import'.
->
-> **cvc-type.3.1.1**: Element 'import' is a simple type, so it cannot have
-> attributes. However, the attribute, 'id' was found.
+iTop uses the PHP class name to select the brick implementation. Its namespace
+separators (backslashes) are outside the character set allowed in an XML
+`QName`, which XML Schema requires for `xsi:type`. This applies to bricks in
+both model versions. See the [iTop portal reference](https://www.itophub.io/wiki/page?id=3_3_0:customization:portal_xml#bricks).

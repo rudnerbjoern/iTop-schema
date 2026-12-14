@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <constants>
+        <constant id="WITH_ID" xsi:type="integer">42</constant>
+        <constant xsi:type="string">missing id</constant>
+    </constants>
+</itop_design>

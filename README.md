@@ -143,6 +143,28 @@ iTop data model structure. See the
 [sv-geolocation example](https://github.com/Super-Visions/sv-geolocation/blob/master/doc/itop_design.xsd)
 for a real-world implementation.
 
+### Migrating custom simple types
+
+In the 3.2 and 3.3 schemas, the iTop types `string`, `integer`, and `float`
+are complex types with simple content so that typed constants can carry an
+`id`. If a custom `xs:simpleType` uses one of these names as its restriction
+base, use `xs:string`, `xs:integer`, or `xs:float`, respectively.
+For example, change `<xs:restriction base="integer">` to
+`<xs:restriction base="xs:integer">` in your XSD. In iTop data model XML,
+continue to write `xsi:type="integer"` on the constant.
+
+The theme import type `variables` also changed from a simple type to a
+complex type with simple content. Use `xs:string` as the base for a custom
+simple type that previously restricted `variables`.
+
+### Migrating theme imports
+
+In both schema versions, each `branding/themes/theme/imports/import` now
+requires an `id`, including imports without an explicit `xsi:type`. Give each
+existing import a stable identifier and keep its SCSS path as the element text.
+For example, change `<import>theme/colors.scss</import>` to
+`<import id="palette">theme/colors.scss</import>`.
+
 ## Development and testing
 
 See the [testing guide](docs/testing.md) for local setup, Pytest, coverage,
