@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <branding>
+        <themes>
+            <theme id="example">
+                <imports>
+                    <import id="palette" xsi:type="variables" _delta="define">example/colors.scss</import>
+                    <import id="mixins" xsi:type="utilities" _delta="define">example/mixins.scss</import>
+                </imports>
+            </theme>
+        </themes>
+        <themes_common>
+            <imports>
+                <import id="palette" xsi:type="variables" _delta="redefine">common/colors.scss</import>
+                <import id="mixins" xsi:type="utilities" _delta="merge">common/mixins.scss</import>
+            </imports>
+        </themes_common>
+    </branding>
+</itop_design>

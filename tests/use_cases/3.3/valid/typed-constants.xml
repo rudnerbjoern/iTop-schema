@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <constants>
+        <constant id="LABEL" _delta="define">Example label</constant>
+        <constant id="EXPRESSION" xsi:type="string" _delta="redefine"><![CDATA[A < B]]></constant>
+        <constant id="OFFSET" xsi:type="integer" _delta="define">-42</constant>
+        <constant id="RATIO" xsi:type="float" _delta="define">1.25</constant>
+        <constant id="ENABLED" xsi:type="bool" _delta="define">true</constant>
+        <constant id="DISABLED" xsi:type="bool">false</constant>
+        <constant id="UNSET_INTEGER" xsi:type="integer"/>
+        <constant id="UNSET_FLOAT" xsi:type="float"/>
+        <constant id="UNSET_BOOL" xsi:type="bool"/>
+    </constants>
+</itop_design>

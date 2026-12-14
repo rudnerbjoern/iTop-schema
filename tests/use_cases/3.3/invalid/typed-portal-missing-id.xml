@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <module_designs>
+        <module_design xsi:type="portal"/>
+    </module_designs>
+</itop_design>
