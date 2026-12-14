@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3">
+    <classes>
+        <class id="Server" _delta="must_exist">
+            <lifecycle>
+                <highlight_scale _delta="merge">
+                    <item id="warning" _delta="must_exist">
+                        <rank _delta="redefine">2.5</rank>
+                        <color _delta="redefine">HIGHLIGHT_WARNING</color>
+                    </item>
+                </highlight_scale>
+            </lifecycle>
+        </class>
+    </classes>
+</itop_design>

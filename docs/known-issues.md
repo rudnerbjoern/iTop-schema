@@ -7,6 +7,14 @@ Please check the project's
 [open issues](https://github.com/rudnerbjoern/iTop-schema/issues) before
 reporting another occurrence.
 
+## Template menus in iTop 3.3
+
+The 3.3 schema accepts `template_file` on a `TemplateMenuNode` for compatibility
+with existing XML. iTop 3.3 ignores the value when compiling a menu and removes
+the element when converting a 3.2 data model. See the iTop 3.3
+[menu compiler](https://github.com/Combodo/iTop/blob/3.3.0/setup/compiler.class.inc.php#L2505-L2507)
+and [format converter](https://github.com/Combodo/iTop/blob/3.3.0/setup/itopdesignformat.class.inc.php#L1006-L1023).
+
 ## Required elements
 
 Some elements are required only in specific scenarios, such as `_define`.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3">
+    <classes>
+        <class id="Server" _delta="must_exist">
+            <properties>
+                <order>
+                    <columns>
+                        <column ascending="true" _delta="redefine"/>
+                    </columns>
+                </order>
+            </properties>
+        </class>
+    </classes>
+</itop_design>
