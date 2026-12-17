@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.3">
+    <branding>
+        <login_logo _delta="define">example-module/images/logo.svg</login_logo>
+        <main_logo _delta="define">example-module/images/logo.svg</main_logo>
+        <main_logo_compact _delta="define">example-module/images/compact.svg</main_logo_compact>
+        <portal_logo _delta="define">example-module/images/logo.svg</portal_logo>
+        <main_favicon _delta="define">example-module/images/favicon.ico</main_favicon>
+        <login_favicon _delta="define">example-module/images/favicon.ico</login_favicon>
+        <portal_favicon _delta="define">example-module/images/favicon.ico</portal_favicon>
+    </branding>
+</itop_design>

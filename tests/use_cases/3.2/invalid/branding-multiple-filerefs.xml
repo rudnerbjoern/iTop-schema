@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.2">
+    <branding>
+        <portal_favicon>
+            <fileref ref="first-icon" />
+            <fileref ref="second-icon" />
+        </portal_favicon>
+    </branding>
+</itop_design>

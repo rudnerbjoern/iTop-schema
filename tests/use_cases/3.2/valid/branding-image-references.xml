@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.2">
+    <branding>
+        <login_logo _delta="define">
+            <fileref ref="custom-logo" />
+        </login_logo>
+        <main_favicon _delta="define">
+            <fileref ref="custom-favicon" />
+        </main_favicon>
+    </branding>
+</itop_design>
