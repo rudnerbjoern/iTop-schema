@@ -847,9 +847,12 @@
     </xs:sequence>
     <xs:attributeGroup ref="alteredIdNode"/>
   </xs:complexType>
-  <xs:complexType name="logoNode">
+  <xs:complexType name="logoNode" mixed="true">
+    <xs:annotation>
+      <xs:documentation>Specify a logo or favicon using either a relative file path as text or a single fileref element referencing an embedded file. XSD 1.0 cannot enforce this choice in mixed content, so empty elements and text alongside fileref also validate.</xs:documentation>
+    </xs:annotation>
     <xs:all>
-      <xs:element name="fileref">
+      <xs:element name="fileref" minOccurs="0">
         <xs:complexType>
           <xs:attribute name="ref" type="xs:string" use="required"/>
         </xs:complexType>

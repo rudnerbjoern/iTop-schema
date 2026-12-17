@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design version="3.2">
+    <branding>
+        <login_logo>
+            <path>example-module/images/logo.svg</path>
+        </login_logo>
+    </branding>
+</itop_design>
