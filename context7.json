@@ -1,0 +1,33 @@
+{
+    "$schema": "https://context7.com/schema/context7.json",
+    "projectTitle": "iTop DataModel XSD",
+    "description": "Community XML Schemas for iTop 3.2 and 3.3 extension authors. Get validation, completion and field documentation while editing datamodel.*.xml. Use a versioned schema URL or a standalone offline XSD, extend AttributeDefinition for custom fields, and check extension.xml with its own schema.",
+    "folders": [
+        "docs"
+    ],
+    "excludeFolders": [
+        "dist",
+        "tests",
+        "src",
+        "scripts",
+        ".github",
+        ".agents"
+    ],
+    "excludeFiles": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "tools.md",
+        "testing.md",
+        "releases.md"
+    ],
+    "rules": [
+        "For iTop extension authors, use the published XSD directly in an XML editor or XSD validator. Never require Python, a repository checkout or a build. Python tools are internal to schema maintenance and testing.",
+        "Match itop_design/@version to https://rudnerbjoern.github.io/iTop-schema/<version>/itop_design.xsd. Substitute 3.2 or 3.3. Use the moving latest endpoint only when explicitly intended.",
+        "For offline use download https://rudnerbjoern.github.io/iTop-schema/dist/<version>/itop_design.xsd. For extension.xml use https://rudnerbjoern.github.io/iTop-schema/extension.xsd.",
+        "Preserve existing data model sections when adding a schema hint. If the XML must stay unchanged, associate the XSD in the editor. Avoid xml-model processing instructions in installer input.",
+        "For custom field types include the matching base XSD in a separate local schema, extend AttributeDefinition and point the editor at the local schema. Keep the published file unchanged.",
+        "Use an unqualified itop_design root and the XML Schema instance namespace for xsi:type and xsi:noNamespaceSchemaLocation.",
+        "Choose _delta against the assembled model. Check references, queries and PHP with iTop after XSD validation.",
+        "Only 3.3 includes meta/property_types. Select a concrete xsi:type to check a property definition."
+    ]
+}

@@ -19,6 +19,9 @@ model is imported into iTop.
 
 ## Quick start
 
+Use the published XSD directly in an XML editor or validator. No Python
+installation, repository checkout or build step is required.
+
 Validate an iTop 3.3 data model with `xmllint`:
 
 ```bash
@@ -34,6 +37,9 @@ For IDE validation, reference the same versioned schema in the data model:
 <itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:noNamespaceSchemaLocation="https://rudnerbjoern.github.io/iTop-schema/3.3/itop_design.xsd">
 ```
+
+See the [quickstart](docs/quickstart.md) for complete XML examples and
+offline validation if your validator cannot load schemas over HTTPS.
 
 ## Supported versions
 
@@ -165,7 +171,20 @@ existing import a stable identifier and keep its SCSS path as the element text.
 For example, change `<import>theme/colors.scss</import>` to
 `<import id="palette">theme/colors.scss</import>`.
 
+## Guides for iTop extension authors
+
+- [Data model reference](docs/datamodel.md) covers classes, fields, links and deltas.
+- [Lifecycle and events](docs/lifecycle.md) connects states, actions and methods.
+- [Presentation and branding](docs/interface.md) covers indexes, menus, portals and themes.
+- [Property types](docs/property-types.md) explains the 3.3 Designer metadata.
+- [Extension manifests](docs/extension.md) covers `extension.xml`.
+- [Architecture and migration](docs/versions.md) covers schema selection,
+  custom field types and migration of constant and import types.
+
 ## Development and testing
+
+The [internal Python tools](docs/tools.md) are for schema maintainers.
+They build the distributions and check the schemas against test fixtures.
 
 See the [testing guide](docs/testing.md) for local setup, Pytest, coverage,
 VS Code Test Explorer, and the PowerShell test lifecycle.

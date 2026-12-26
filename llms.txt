@@ -1,0 +1,27 @@
+---
+layout: null
+---
+# iTop DataModel XSD
+
+> Community-maintained XML schemas for validating iTop data model files in an XML editor or validator. Use the schema matching your iTop version. No Python installation, repository checkout or build step is required.
+
+## Search
+
+This site has a search endpoint: {{ site.context7_ask_endpoint }}&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.
+
+## Documentation
+
+- [Getting started](https://rudnerbjoern.github.io/iTop-schema/README.md): Reference the XSD in an iTop data model and validate the XML before importing it.
+- [Known limitations](https://rudnerbjoern.github.io/iTop-schema/docs/known-issues.md): Review unsupported constructs. Successful XSD validation alone does not guarantee iTop compatibility.
+- [Offline validation](https://rudnerbjoern.github.io/iTop-schema/dist/README.md): Use a combined schema when the validator cannot load remote dependencies.
+
+## Schemas
+
+- [iTop 3.3](https://rudnerbjoern.github.io/iTop-schema/3.3/itop_design.xsd): Validate data models declaring version 3.3.
+- [iTop 3.2](https://rudnerbjoern.github.io/iTop-schema/3.2/itop_design.xsd): Validate data models declaring version 3.2.
+- [Latest](https://rudnerbjoern.github.io/iTop-schema/itop_design.xsd): Follows the latest release listed in the [version registry](https://rudnerbjoern.github.io/iTop-schema/schemas.json). Use a versioned URL for reproducible validation.
+
+## For schema maintainers
+
+- [Testing](https://rudnerbjoern.github.io/iTop-schema/docs/testing.md): Check changes to the schemas and their validation tools.
+- [Releases](https://rudnerbjoern.github.io/iTop-schema/docs/releases.md): Maintain supported versions and published schema URLs.

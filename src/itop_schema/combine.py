@@ -1,3 +1,5 @@
+"""Flatten local XML Schema includes and write reproducible distributions."""
+
 import argparse
 import os
 import sys
@@ -16,7 +18,11 @@ DOCUMENTATION_TAG = f"{{{XSD_NS}}}documentation"
 
 
 def resolve_include_path(schema_location: str, base_path: Path, root_path: Path) -> Path:
-    """Resolve an include and ensure that it stays inside the schema directory."""
+    """Return the file for schema_location relative to base_path.
+
+    Raise ValueError for a URI or a resolved path outside the resolved
+    root_path, or FileNotFoundError if the target is not a regular file.
+    """
     parsed_location = urlparse(schema_location)
     if parsed_location.scheme or parsed_location.netloc:
         raise ValueError(f"Only local schema includes are supported: {schema_location}")
@@ -32,6 +38,11 @@ def resolve_include_path(schema_location: str, base_path: Path, root_path: Path)
 
 
 def parse_schema(path: Path) -> etree._ElementTree:
+    """Return the schema tree read from path without insignificant blank text.
+
+    Raise ValueError for a non-schema root or DOCTYPE, OSError for file
+    errors and etree.XMLSyntaxError for malformed XML.
+    """
     tree = parse_xml(path, remove_blank_text=True)
     if tree.getroot().tag != SCHEMA_TAG:
         raise ValueError(f"Expected an XML Schema root element in {path}")
@@ -42,7 +53,11 @@ def merge_namespace_declarations(
     tree: etree._ElementTree,
     additional_namespaces: dict[str | None, str],
 ) -> etree._Element:
-    """Copy namespace prefixes needed by QName-valued schema attributes."""
+    """Merge additional_namespaces into tree and return its current root.
+
+    Replace the root if prefixes are added. Raise ValueError if the same
+    prefix maps to different namespace URIs.
+    """
     root = tree.getroot()
     namespaces = dict(root.nsmap)
 
@@ -74,7 +89,14 @@ def resolve_includes(
     processing: list[Path],
     processed: set[Path],
 ) -> None:
-    """Replace local xs:include elements recursively with their declarations."""
+    """Expand local includes in tree in place, returning None.
+
+    Resolve against source_path under root_path. The processing stack
+    tracks active paths and the processed set records completed includes.
+    Raise ValueError for cycles, invalid locations, disallowed documents
+    or prefix conflicts, OSError for file errors and etree.XMLSyntaxError
+    for malformed includes.
+    """
     root = tree.getroot()
 
     for include in list(root.findall(INCLUDE_TAG)):
@@ -115,6 +137,7 @@ def resolve_includes(
 
 
 def add_generation_comment(tree: etree._ElementTree) -> None:
+    """Insert the distribution notice before the root of tree and return None."""
     comment = etree.Comment(
         """
   This schema file was automatically generated from modular XSD components.
@@ -130,7 +153,7 @@ def add_generation_comment(tree: etree._ElementTree) -> None:
 
 
 def normalize_documentation(tree: etree._ElementTree) -> None:
-    """Normalize whitespace in schema documentation deterministically."""
+    """Flatten documentation markup and whitespace in tree in place. Return None."""
     for documentation in tree.getroot().iter(DOCUMENTATION_TAG):
         documentation.text = " ".join("".join(documentation.itertext()).split())
         for child in list(documentation):
@@ -138,6 +161,11 @@ def normalize_documentation(tree: etree._ElementTree) -> None:
 
 
 def write_atomically(tree: etree._ElementTree, output_path: Path) -> None:
+    """Write tree as UTF-8 to output_path via a sibling temporary file.
+
+    Create missing parents and return None after replacement. File operations
+    may raise OSError and serialization may raise etree.LxmlError.
+    """
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path: Path | None = None
 
@@ -163,7 +191,19 @@ def write_atomically(tree: etree._ElementTree, output_path: Path) -> None:
 
 
 def combine_schema(input_path: Path, output_path: Path) -> None:
-    """Flatten local XSD includes and atomically write a compiled schema."""
+    """Compile input_path with local includes expanded and write output_path.
+
+    Use a separate output file to preserve the source. Return None after
+    atomic replacement of the destination.
+
+    Raises:
+        FileNotFoundError: The input or a referenced include is missing.
+        OSError: Reading, creating or replacing files failed.
+        ValueError: A DOCTYPE, invalid root, unsafe include, cycle, missing
+            location or conflicting prefix was encountered.
+        etree.XMLSyntaxError: A source file is malformed.
+        etree.XMLSchemaParseError: The expanded schema does not compile.
+    """
     input_path = input_path.resolve()
     output_path = output_path.resolve()
     if not input_path.is_file():
@@ -185,6 +225,7 @@ def combine_schema(input_path: Path, output_path: Path) -> None:
 
 
 def create_argument_parser() -> argparse.ArgumentParser:
+    """Return a parser for the input_file and output_file paths."""
     parser = argparse.ArgumentParser(
         description="Combine local xs:include declarations into one XML Schema file."
     )
@@ -194,6 +235,11 @@ def create_argument_parser() -> argparse.ArgumentParser:
 
 
 def main(arguments: list[str] | None = None) -> int:
+    """Run the command with arguments or the process arguments when None.
+
+    Return 0 on success or 1 after reporting a processing error to stderr.
+    Argument parsing raises SystemExit for help or invalid usage.
+    """
     parsed_arguments = create_argument_parser().parse_args(arguments)
     try:
         combine_schema(parsed_arguments.input_file, parsed_arguments.output_file)

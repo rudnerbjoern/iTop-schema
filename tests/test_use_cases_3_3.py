@@ -28,9 +28,19 @@ def test_3_3_schema_accepts_valid_use_case(
 
 
 @pytest.mark.parametrize("xml_path", INVALID_USE_CASES, ids=lambda path: path.stem)
-def test_3_3_schema_rejects_invalid_use_case(repository_root: Path, xml_path: Path) -> None:
+@pytest.mark.parametrize("schema_path", ["3.3/itop_design.xsd", "dist/3.3/itop_design.xsd"])
+def test_3_3_schema_rejects_invalid_use_case(
+    repository_root: Path, xml_path: Path, schema_path: str
+) -> None:
     with pytest.raises(etree.DocumentInvalid):
-        validate_xml(repository_root / "3.3" / "itop_design.xsd", xml_path)
+        validate_xml(repository_root / schema_path, xml_path)
+
+
+def test_untyped_property_is_open(repository_root: Path, tmp_path: Path) -> None:
+    typed = (USE_CASE_ROOT / "invalid/property-type-missing-id.xml").read_text(encoding="utf-8")
+    untyped = tmp_path / "untyped.xml"
+    untyped.write_text(typed.replace(' xsi:type="Combodo-PropertyType"', ""), encoding="utf-8")
+    validate_xml(repository_root / "3.3/itop_design.xsd", untyped)
 
 
 @pytest.mark.parametrize("xml_path", KNOWN_LIMITATIONS, ids=lambda parameter: parameter.stem)

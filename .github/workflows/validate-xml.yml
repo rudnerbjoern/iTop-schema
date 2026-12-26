@@ -54,7 +54,7 @@ jobs:
           $results | Format-Table -AutoSize
           if ($results.Count -gt 0) { exit 1 }
 
-      - name: Run pytest suite and verify generated schemas
+      - name: Run pytest including documentation, Context7 and distribution checks
         run: python -m pytest --cov=itop_schema --cov-report=term-missing
 
       - name: Add workflow summary
@@ -70,5 +70,5 @@ jobs:
           | Ruff | Python linting and formatting | ✅ |
           | Pyright | Static type checking | ✅ |
           | PSScriptAnalyzer | PowerShell analysis | ✅ |
-          | Pytest | XML validation, coverage, and current `dist` schemas | ✅ |
+          | Pytest | XML examples, links, API, Context7, coverage and current `dist` schemas | ✅ |
           EOF

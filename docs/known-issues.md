@@ -26,6 +26,8 @@ model. See the [XML reference](https://www.itophub.io/wiki/page?id=3_3_0:customi
 
 ## `module_designs/module_design/bricks/brick`
 
+The following example is expected to fail XSD validation in both versions.
+
 ```xml
 <itop_design version="3.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <module_designs>
