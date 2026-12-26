@@ -4,6 +4,9 @@
 
     <!-- ===================== Lazy validation in the first place ===================== -->
     <xsd:complexType name="Combodo-Anything">
+        <xsd:annotation>
+            <xsd:documentation>Container for zero or more children checked when their declarations are known.</xsd:documentation>
+        </xsd:annotation>
         <xsd:sequence>
             <xsd:any minOccurs="0" maxOccurs="unbounded" processContents="lax" />
         </xsd:sequence>
@@ -14,6 +17,9 @@
 
     <!-- ============================= Reusable components =============================== -->
     <xsd:simpleType name="itop-delta-flag" final="restriction">
+        <xsd:annotation>
+            <xsd:documentation>Allowed merge operations on typed property metadata. Target existence depends on the assembled model.</xsd:documentation>
+        </xsd:annotation>
         <xsd:restriction base="xsd:string">
             <xsd:enumeration value="merge" />
             <xsd:enumeration value="if_exists" />

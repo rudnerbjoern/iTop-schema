@@ -1,0 +1,44 @@
+name: Refresh Context7 documentation
+
+on:
+  push:
+    paths:
+      - 'README.md'
+      - 'docs/**'
+      - 'context7.json'
+      - '.github/workflows/context7-refresh.yml'
+
+permissions: {}
+
+jobs:
+  refresh:
+    if: >-
+      github.repository == 'rudnerbjoern/iTop-schema' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    concurrency: context7-refresh
+    steps:
+      - name: Request refresh when configured
+        env:
+          CONTEXT7_API_KEY: ${{ secrets.CONTEXT7_API_KEY }}
+        run: |
+          if [[ -z "$CONTEXT7_API_KEY" ]]; then
+            echo "::notice::CONTEXT7_API_KEY is unset. Skipping Context7 refresh."
+            exit 0
+          fi
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --connect-timeout 10 --max-time 60 \
+            -H "Authorization: Bearer $CONTEXT7_API_KEY" \
+            -H 'Content-Type: application/json' \
+            --data '{"libraryName":"/rudnerbjoern/itop-schema"}' \
+            https://context7.com/api/v1/refresh) || {
+              echo "::error::Could not reach Context7."
+              exit 1
+            }
+          if [[ "$status" != 2?? ]]; then
+            echo "::error::Context7 refresh failed (HTTP $status)."
+            exit 1
+          fi
+          echo "Context7 accepted the refresh request."

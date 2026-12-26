@@ -5,17 +5,26 @@
     <xsd:include schemaLocation="itop-delta.xsd" />
 
     <xsd:complexType name="Combodo-AbstractAbstractPropertyType" abstract="true">
+        <xsd:annotation>
+            <xsd:documentation>Abstract base requiring a property id and allowing a delta operation.</xsd:documentation>
+        </xsd:annotation>
         <xsd:attribute name="id" type="xsd:string" use="required" />
         <xsd:attribute name="_delta" type="itop-delta-flag" />
     </xsd:complexType>
 
     <xsd:complexType name="Combodo-AbstractPropertyType"> <!-- not abstract! -->
+        <xsd:annotation>
+            <xsd:documentation>Concrete XML type for declaring a base property by id without a definition body.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-AbstractAbstractPropertyType" />
         </xsd:complexContent>
     </xsd:complexType>
 
     <xsd:complexType name="Combodo-PropertyType">
+        <xsd:annotation>
+            <xsd:documentation>Declare the parent in extends, then supply a definition with the desired value type.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-AbstractAbstractPropertyType">
                 <xsd:sequence>
@@ -28,12 +37,18 @@
 
     <!--============================= Internal types ===============================-->
     <xsd:simpleType name="itop-tag" id="itop-tag">
+        <xsd:annotation>
+            <xsd:documentation>Tag identifier starting with an ASCII letter followed by letters, digits or underscores.</xsd:documentation>
+        </xsd:annotation>
         <xsd:restriction base="xsd:string">
             <xsd:pattern value="[A-Za-z][A-Za-z_0-9]*" />
         </xsd:restriction>
     </xsd:simpleType>
 
     <xsd:attributeGroup name="attribute-itop-tag-as-id">
+        <xsd:annotation>
+            <xsd:documentation>Requires an id that follows the itop-tag pattern.</xsd:documentation>
+        </xsd:annotation>
         <xsd:attribute name="id" type="itop-tag" use="required">
             <xsd:annotation>
                 <xsd:documentation>Name of the tag in the target XML delta. Should be lower case, separated by underscores</xsd:documentation>
@@ -51,7 +66,7 @@
     <xsd:complexType name="class-name-or-ref">
         <xsd:annotation>
             <xsd:appinfo>Example: "{{query1.class}}"</xsd:appinfo>
-            <xsd:documentation>Reference to the class to</xsd:documentation>
+            <xsd:documentation>Literal class name or reference expression stored as text. No lookup is performed.</xsd:documentation>
         </xsd:annotation>
         <xsd:simpleContent>
             <xsd:extension base="xsd:string" />
@@ -59,6 +74,9 @@
     </xsd:complexType>
 
     <xsd:complexType name="label-and-value">
+        <xsd:annotation>
+            <xsd:documentation>Display label followed by the stored text value for a Boolean alternative.</xsd:documentation>
+        </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="label" type="dictentry-or-string" />
             <xsd:element name="value" type="xsd:string" />
@@ -68,11 +86,14 @@
     <!--============================= Scalar Value types ===============================-->
 
     <xsd:complexType name="Combodo-ValueType-Abstract">
+        <xsd:annotation>
+            <xsd:documentation>Shared optional label, usage and relevance condition in that order. The id follows itop-tag when present.</xsd:documentation>
+        </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="label" minOccurs="0" type="xsd:string" />
             <xsd:element name="usage" minOccurs="0">
                 <xsd:annotation>
-                    <xsd:documentation>When to use this tag (always, never, optional...)</xsd:documentation>
+                    <xsd:documentation>Set usage to optional or required.</xsd:documentation>
                 </xsd:annotation>
                 <xsd:simpleType>
                     <xsd:restriction base="xsd:NMTOKEN">
@@ -91,6 +112,9 @@
     </xsd:complexType>
 
     <xsd:complexType name="Combodo-ValueType-Leaf">
+        <xsd:annotation>
+            <xsd:documentation>Scalar definition with optional XML format following the common property metadata.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Abstract">
                 <xsd:sequence>
@@ -105,6 +129,9 @@
     </xsd:complexType>
 
     <xsd:complexType name="Combodo-ValueType-Label">
+        <xsd:annotation>
+            <xsd:documentation>Label definition with optional positive length limits and a not-blank marker.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -116,6 +143,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-String">
+        <xsd:annotation>
+            <xsd:documentation>String definition with optional positive length limits and a not-blank marker.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -127,6 +157,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-Text">
+        <xsd:annotation>
+            <xsd:documentation>Text property using the length and blank settings of a string property.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-String">
                 <xsd:sequence />
@@ -134,6 +167,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-Choice">
+        <xsd:annotation>
+            <xsd:documentation>Optional list of alternatives. Each value has an id and a label.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -156,6 +192,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-ChoiceFromInput">
+        <xsd:annotation>
+            <xsd:documentation>Input choice with optional labeled values using the same structure as Choice.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -178,6 +217,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-Integer">
+        <xsd:annotation>
+            <xsd:documentation>Integer property descriptor with optional XML format. No literal value is required here.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence />
@@ -185,6 +227,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-Boolean">
+        <xsd:annotation>
+            <xsd:documentation>Supply on followed by off, each with a label and a value.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -203,6 +248,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-OQL">
+        <xsd:annotation>
+            <xsd:documentation>OQL property descriptor. The schema does not parse a query.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence />
@@ -210,6 +258,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-Class">
+        <xsd:annotation>
+            <xsd:documentation>Selects a class, optionally limited by comma-separated categories.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -224,6 +275,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-ClassAttribute">
+        <xsd:annotation>
+            <xsd:documentation>Requires a class reference followed by one or more attribute categories.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -250,6 +304,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-ClassAttributeGroupBy">
+        <xsd:annotation>
+            <xsd:documentation>Identifies the class whose attributes are available for grouping.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -259,6 +316,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-AggregateFunction">
+        <xsd:annotation>
+            <xsd:documentation>Aggregate function descriptor requiring a class name or reference.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -268,6 +328,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-ClassAttributeValue">
+        <xsd:annotation>
+            <xsd:documentation>Requires a class reference followed by an attribute selector.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence>
@@ -278,6 +341,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-ProfileName">
+        <xsd:annotation>
+            <xsd:documentation>Profile name descriptor. Profile existence is outside the schema.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence />
@@ -285,6 +351,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-Icon">
+        <xsd:annotation>
+            <xsd:documentation>Icon descriptor with optional XML format. Asset resolution is outside the schema.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Leaf">
                 <xsd:sequence />
@@ -294,6 +363,9 @@
 
     <!--============================= Complex value types ===============================-->
     <xsd:complexType name="Combodo-ValueType-PropertyTree">
+        <xsd:annotation>
+            <xsd:documentation>Requires a nodes container. Use typed node children for nested properties.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Abstract">
                 <xsd:sequence>
@@ -311,6 +383,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-Collection">
+        <xsd:annotation>
+            <xsd:documentation>Optional XML format followed by a required prototype containing zero or more nodes.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Abstract">
                 <xsd:sequence>
@@ -333,6 +408,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-ValueType-CollectionOfValues">
+        <xsd:annotation>
+            <xsd:documentation>Optional XML format followed by a required value-type derived from the leaf type or the leaf type itself.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-ValueType-Abstract">
                 <xsd:sequence>
@@ -349,10 +427,16 @@
 
     <!--============================= XML Formats ===============================-->
     <xsd:complexType name="Combodo-XMLFormat-Abstract">
+        <xsd:annotation>
+            <xsd:documentation>Empty base for XML serialization descriptors selected with xsi:type.</xsd:documentation>
+        </xsd:annotation>
         <xsd:sequence />
     </xsd:complexType>
 
     <xsd:complexType name="Combodo-XMLFormat-CSV">
+        <xsd:annotation>
+            <xsd:documentation>CSV serialization descriptor without additional child elements.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-XMLFormat-Abstract">
                 <xsd:sequence />
@@ -360,6 +444,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-XMLFormat-ValueAsId">
+        <xsd:annotation>
+            <xsd:documentation>Requires the unprefixed tag name used for a value represented by an id.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-XMLFormat-Abstract">
                 <xsd:sequence>
@@ -369,6 +456,9 @@
         </xsd:complexContent>
     </xsd:complexType>
     <xsd:complexType name="Combodo-XMLFormat-FlatArray">
+        <xsd:annotation>
+            <xsd:documentation>Specify count-tag followed by tag-format. The template can use $id$ and $rank$.</xsd:documentation>
+        </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="Combodo-XMLFormat-Abstract">
                 <xsd:sequence>

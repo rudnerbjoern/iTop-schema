@@ -11,7 +11,7 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="3.2" attributeFormDefault="unqualified" elementFormDefault="qualified">
   <xs:element name="itop_design">
     <xs:annotation>
-      <xs:documentation source="https://www.itophub.io/wiki/page?id=3_2_0:customization:xml_reference#xml_general_structure">Structural node. No comments are allowed before this tag.</xs:documentation>
+      <xs:documentation source="https://www.itophub.io/wiki/page?id=3_2_0:customization:xml_reference#xml_general_structure">Unqualified data model root. Set version to 3.2. Follow iTop's rule against preceding comments even though the XSD does not check them.</xs:documentation>
     </xs:annotation>
     <xs:complexType>
       <xs:all>
@@ -302,6 +302,9 @@
          ########################### nodes ###########################
          ############################################################# -->
   <xs:complexType name="classNode">
+    <xs:annotation>
+      <xs:documentation>A class definition or delta identified by id. The merged model supplies inherited properties and fields.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="parent" type="alteredString" minOccurs="0"/>
       <xs:element name="php_parent" minOccurs="0">
@@ -785,6 +788,9 @@
     <xs:attributeGroup ref="alteredIdNode"/>
   </xs:complexType>
   <xs:complexType name="userRightsGroupNode">
+    <xs:annotation>
+      <xs:documentation>Groups class identifiers for use in profile grants.</xs:documentation>
+    </xs:annotation>
     <xs:sequence>
       <xs:element name="classes">
         <xs:complexType>
@@ -798,6 +804,9 @@
     <xs:attributeGroup ref="alteredIdNode"/>
   </xs:complexType>
   <xs:complexType name="userRightsProfileNode">
+    <xs:annotation>
+      <xs:documentation>Names a profile and associates actions with access groups.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="name" type="alteredString" minOccurs="0"/>
       <xs:element name="description" type="alteredString" minOccurs="0"/>
@@ -834,6 +843,9 @@
     <xs:attributeGroup ref="alteredIdNode"/>
   </xs:complexType>
   <xs:complexType name="dictionaryNode">
+    <xs:annotation>
+      <xs:documentation>Groups translated entries with English and localized descriptions.</xs:documentation>
+    </xs:annotation>
     <xs:sequence>
       <xs:element name="english_description" type="xs:string" minOccurs="0"/>
       <xs:element name="localized_description" type="xs:string" minOccurs="0"/>
@@ -861,6 +873,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="themeNode">
+    <xs:annotation>
+      <xs:documentation>Groups theme variables, SCSS imports, stylesheets and an optional precompiled stylesheet.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="variables" minOccurs="0">
         <xs:complexType>
@@ -891,6 +906,9 @@
     <xs:attributeGroup ref="alteredIdNode"/>
   </xs:complexType>
   <xs:complexType name="portalNode">
+    <xs:annotation>
+      <xs:documentation>Portal entry point with a URL, handler, rank and optional allow or deny profile lists.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="rank" type="xs:decimal" minOccurs="0"/>
       <xs:element name="url" type="xs:string" minOccurs="0"/>
@@ -924,11 +942,17 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="portal">
+    <xs:annotation>
+      <xs:documentation>Select this module design type for portal forms, scopes, bricks and navigation.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="moduleDesignNode"/>
     </xs:complexContent>
   </xs:complexType>
   <xs:complexType name="moduleDesignNode">
+    <xs:annotation>
+      <xs:documentation>Module-specific layout and behavior keyed by module id. Check referenced classes and rules in iTop.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="properties" minOccurs="0">
         <xs:complexType>
@@ -1152,6 +1176,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="snippetNode">
+    <xs:annotation>
+      <xs:documentation>PHP snippet with placement, module, rank and content. PHP syntax is outside XSD validation.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="placement" minOccurs="0">
         <xs:simpleType>
@@ -1169,6 +1196,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="eventNode">
+    <xs:annotation>
+      <xs:documentation>Describes an event, its sources, arguments and payload entries.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="name" type="xs:string" minOccurs="0"/>
       <xs:element name="description" type="xs:string" minOccurs="0"/>
@@ -1218,6 +1248,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="globalEventListenerNode">
+    <xs:annotation>
+      <xs:documentation>Global event subscription with filters and callback information.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="event" type="eventEnumeration" minOccurs="0"/>
       <xs:element name="filters" minOccurs="0">
@@ -1274,13 +1307,22 @@
     </xs:attribute>
   </xs:attributeGroup>
   <xs:attributeGroup name="alteredIdNode">
+    <xs:annotation>
+      <xs:documentation>Pairs a required id with optional delta and provenance attributes.</xs:documentation>
+    </xs:annotation>
     <xs:attribute name="id" type="xs:string" use="required"/>
     <xs:attributeGroup ref="alteredNode"/>
   </xs:attributeGroup>
   <xs:complexType name="alteredEmptyNode">
+    <xs:annotation>
+      <xs:documentation>Presence flag with delta attributes and no text or children.</xs:documentation>
+    </xs:annotation>
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="alteredEmptyIdNode">
+    <xs:annotation>
+      <xs:documentation>Identifies a node by id without supplying text or children.</xs:documentation>
+    </xs:annotation>
     <xs:attributeGroup ref="alteredIdNode"/>
   </xs:complexType>
   <xs:complexType name="alteredString">
@@ -1344,12 +1386,18 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="presentationZlist">
+    <xs:annotation>
+      <xs:documentation>Presentation section containing a hierarchy of ranked items.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="items" type="presentationItems"/>
     </xs:all>
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="presentationItems">
+    <xs:annotation>
+      <xs:documentation>One or more identified items. Place rank before nested items when both are supplied.</xs:documentation>
+    </xs:annotation>
     <xs:sequence maxOccurs="unbounded">
       <xs:element name="item">
         <xs:complexType>
@@ -1364,6 +1412,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="flatZlist">
+    <xs:annotation>
+      <xs:documentation>Presentation list of ranked items without nested item groups.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="items">
         <xs:complexType>
@@ -1384,6 +1435,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:complexType name="navRuleButtonNode">
+    <xs:annotation>
+      <xs:documentation>Navigation button options for default and modal behavior.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="default" type="xs:string" minOccurs="0"/>
       <xs:element name="modal" type="xs:string" minOccurs="0"/>
@@ -1391,6 +1445,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:simpleType name="profileGroupActionEnumeration">
+    <xs:annotation>
+      <xs:documentation>Permission code for a class operation or a named stimulus.</xs:documentation>
+    </xs:annotation>
     <xs:union>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1410,6 +1467,9 @@
     </xs:union>
   </xs:simpleType>
   <xs:complexType name="styleType">
+    <xs:annotation>
+      <xs:documentation>Combines main and complementary colors with decoration classes for a value.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="main_color" type="alteredString" minOccurs="0"/>
       <xs:element name="complementary_color" type="alteredString" minOccurs="0"/>
@@ -1418,6 +1478,9 @@
     <xs:attributeGroup ref="alteredNode"/>
   </xs:complexType>
   <xs:simpleType name="eventEnumeration">
+    <xs:annotation>
+      <xs:documentation>Recognized built-in event identifiers for listeners using this type.</xs:documentation>
+    </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:enumeration value="EVENT_DB_COMPUTE_VALUES"/>
       <xs:enumeration value="EVENT_DB_BEFORE_WRITE"/>
@@ -1475,6 +1538,9 @@
   <!-- ########################### /Stimuli ########################### -->
   <!-- ########################### constants and action parameters ########################### -->
   <xs:complexType name="constantValue">
+    <xs:annotation>
+      <xs:documentation>Simple content shared by constants and parameters. The constant element separately requires id.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:extension base="xs:anySimpleType">
         <xs:attribute name="id" type="xs:string"/>
@@ -1491,6 +1557,9 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:complexType name="string">
+    <xs:annotation>
+      <xs:documentation>Text value with optional id and delta metadata for constants or parameters.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:extension base="constantValue"/>
     </xs:simpleContent>
@@ -1502,6 +1571,9 @@
     <xs:restriction base="xs:integer"/>
   </xs:simpleType>
   <xs:complexType name="integer">
+    <xs:annotation>
+      <xs:documentation>An XML Schema integer or empty content with optional delta metadata.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="constantValue">
         <xs:simpleType>
@@ -1511,6 +1583,9 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="bool">
+    <xs:annotation>
+      <xs:documentation>Accepts true, false or empty content. Numeric boolean spellings are excluded.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="constantValue">
         <xs:simpleType>
@@ -1530,6 +1605,9 @@
     <xs:restriction base="xs:boolean"/>
   </xs:simpleType>
   <xs:complexType name="float">
+    <xs:annotation>
+      <xs:documentation>An XML Schema float or empty content with optional delta metadata.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="constantValue">
         <xs:simpleType>
@@ -1553,11 +1631,17 @@
   <!-- ########################### /constants and action parameters ########################### -->
   <!-- SCSS imports under branding/themes and branding/themes_common -->
   <xs:complexType name="variables">
+    <xs:annotation>
+      <xs:documentation>Identified theme import whose text points to an SCSS variables file.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:extension base="alteredIdString"/>
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="utilities">
+    <xs:annotation>
+      <xs:documentation>Identified theme import whose text points to an SCSS utilities file.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:extension base="alteredIdString"/>
     </xs:simpleContent>
@@ -1636,6 +1720,9 @@
   </xs:complexType>
   <!-- ########################### AttributeBlob ########################### -->
   <xs:complexType name="AttributeBlob">
+    <xs:annotation>
+      <xs:documentation>Binary attachment field with SQL mapping and optional tracking settings.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1651,6 +1738,9 @@
   <!-- ########################### /AttributeBlob ########################### -->
   <!-- ########################### AttributeBoolean ########################### -->
   <xs:complexType name="AttributeBoolean">
+    <xs:annotation>
+      <xs:documentation>Boolean field with a default value, nullability and tracking options.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1667,6 +1757,9 @@
   <!-- ########################### /AttributeBoolean ########################### -->
   <!-- ########################### AttributeCaseLog ########################### -->
   <xs:complexType name="AttributeCaseLog">
+    <xs:annotation>
+      <xs:documentation>Case log field with SQL mapping and optional default content.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1683,6 +1776,9 @@
   <!-- ########################### /AttributeCaseLog ########################### -->
   <!-- ########################### AttributeCustomFields ########################### -->
   <xs:complexType name="AttributeCustomFields">
+    <xs:annotation>
+      <xs:documentation>Delegates custom field handling to the named handler class.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1695,6 +1791,9 @@
   <!-- ########################### /AttributeCustomFields ########################### -->
   <!-- ########################### AttributeDashboard ########################### -->
   <xs:complexType name="AttributeDashboard">
+    <xs:annotation>
+      <xs:documentation>Dashboard field with an inline or file-based definition and a user editing flag.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1715,6 +1814,9 @@
   <!-- ########################### /AttributeDashboard ########################### -->
   <!-- ########################### AttributeDate ########################### -->
   <xs:complexType name="AttributeDate">
+    <xs:annotation>
+      <xs:documentation>Calendar date field with SQL mapping and an optional default.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1731,6 +1833,9 @@
   <!-- ########################### /AttributeDate ########################### -->
   <!-- ########################### AttributeDateTime ########################### -->
   <xs:complexType name="AttributeDateTime">
+    <xs:annotation>
+      <xs:documentation>Date and time field with SQL mapping and an optional default.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1747,6 +1852,9 @@
   <!-- ########################### /AttributeDateTime ########################### -->
   <!-- ########################### AttributeDeadline ########################### -->
   <xs:complexType name="AttributeDeadline">
+    <xs:annotation>
+      <xs:documentation>Deadline field using the same structure as AttributeDateTime.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDateTime"/>
     </xs:complexContent>
@@ -1754,6 +1862,9 @@
   <!-- ########################### /AttributeDeadline ########################### -->
   <!-- ########################### AttributeDecimal ########################### -->
   <xs:complexType name="AttributeDecimal">
+    <xs:annotation>
+      <xs:documentation>Decimal field with digits and decimals settings for precision and scale.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1772,6 +1883,9 @@
   <!-- ########################### /AttributeDecimal ########################### -->
   <!-- ########################### AttributeDuration ########################### -->
   <xs:complexType name="AttributeDuration">
+    <xs:annotation>
+      <xs:documentation>Duration field with SQL mapping and an optional default.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1788,6 +1902,9 @@
   <!-- ########################### /AttributeDuration ########################### -->
   <!-- ########################### AttributeEmailAddress ########################### -->
   <xs:complexType name="AttributeEmailAddress">
+    <xs:annotation>
+      <xs:documentation>Email field with an optional validation pattern for use by iTop.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1805,6 +1922,9 @@
   <!-- ########################### /AttributeEmailAddress ########################### -->
   <!-- ########################### AttributeEncryptedPassword ########################### -->
   <xs:complexType name="AttributeEncryptedPassword">
+    <xs:annotation>
+      <xs:documentation>Password field with validation pattern and storage settings. The XSD does not encrypt data.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1822,6 +1942,9 @@
   <!-- ########################### /AttributeEncryptedPassword ########################### -->
   <!-- ########################### AttributeEncryptedString ########################### -->
   <xs:complexType name="AttributeEncryptedString">
+    <xs:annotation>
+      <xs:documentation>Encrypted text field with optional validation pattern and tracking settings.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1839,6 +1962,9 @@
   <!-- ########################### /AttributeEncryptedString ########################### -->
   <!-- ########################### AttributeEnum ########################### -->
   <xs:complexType name="AttributeEnum">
+    <xs:annotation>
+      <xs:documentation>Single choice with identified values, optional ranks, styles and a default code.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1875,6 +2001,9 @@
   <!-- ########################### /AttributeEnum ########################### -->
   <!-- ########################### AttributeEnumSet ########################### -->
   <xs:complexType name="AttributeEnumSet">
+    <xs:annotation>
+      <xs:documentation>Multiple choices from declared codes with an optional maximum item count.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1907,6 +2036,9 @@
   <!-- ########################### /AttributeEnumSet ########################### -->
   <!-- ########################### AttributeExternalField ########################### -->
   <xs:complexType name="AttributeExternalField">
+    <xs:annotation>
+      <xs:documentation>Projects target_attcode through the external key named by extkey_attcode.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1920,6 +2052,9 @@
   <!-- ########################### /AttributeExternalField ########################### -->
   <!-- ########################### AttributeExternalKey ########################### -->
   <xs:complexType name="AttributeExternalKey">
+    <xs:annotation>
+      <xs:documentation>Points to target_class. Configure the SQL column, target deletion policy and selection filter here.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1947,6 +2082,9 @@
   <!-- ########################### /AttributeExternalKey ########################### -->
   <!-- ########################### AttributeHierarchicalKey ########################### -->
   <xs:complexType name="AttributeHierarchicalKey">
+    <xs:annotation>
+      <xs:documentation>Parent key for hierarchical data with deletion and selection options.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1967,6 +2105,9 @@
   <!-- ########################### /AttributeHierarchicalKey ########################### -->
   <!-- ########################### AttributeHTML ########################### -->
   <xs:complexType name="AttributeHTML">
+    <xs:annotation>
+      <xs:documentation>HTML field with optional editor dimensions. Markup is not rendered or checked here.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -1989,6 +2130,9 @@
   <!-- ########################### /AttributeHTML ########################### -->
   <!-- ########################### AttributeImage ########################### -->
   <xs:complexType name="AttributeImage">
+    <xs:annotation>
+      <xs:documentation>Image field with separate display and storage dimensions and a default image.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2009,6 +2153,9 @@
   <!-- ########################### /AttributeImage ########################### -->
   <!-- ########################### AttributeInteger ########################### -->
   <xs:complexType name="AttributeInteger">
+    <xs:annotation>
+      <xs:documentation>Integer field with SQL mapping, default value and nullability options.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2026,6 +2173,9 @@
   <!-- ########################### /AttributeInteger ########################### -->
   <!-- ########################### AttributeIPAddress ########################### -->
   <xs:complexType name="AttributeIPAddress">
+    <xs:annotation>
+      <xs:documentation>IP address field with SQL mapping and optional tracking.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2042,6 +2192,9 @@
   <!-- ########################### /AttributeIPAddress ########################### -->
   <!-- ########################### AttributeLinkedSet ########################### -->
   <xs:complexType name="AttributeLinkedSet">
+    <xs:annotation>
+      <xs:documentation>Direct reverse links from linked_class through the external key ext_key_to_me.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2070,6 +2223,9 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:complexType name="editModeEnumeration">
+    <xs:annotation>
+      <xs:documentation>Allowed linked set editing modes, including add_only and in_place.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="alteredString">
         <xs:enumeration value="none"/>
@@ -2081,6 +2237,9 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="editWhenEnumeration">
+    <xs:annotation>
+      <xs:documentation>Controls when the host permits linked set editing.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="alteredString">
         <xs:enumeration value="always"/>
@@ -2091,6 +2250,9 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="trackingLevelLinkedSetEnumeration">
+    <xs:annotation>
+      <xs:documentation>Linked set history detail, one of none, list, details or all.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="alteredString">
         <xs:enumeration value="none"/>
@@ -2103,6 +2265,9 @@
   <!-- ########################### /AttributeLinkedSet ########################### -->
   <!-- ########################### AttributeLinkedSetIndirect ########################### -->
   <xs:complexType name="AttributeLinkedSetIndirect">
+    <xs:annotation>
+      <xs:documentation>Links through an intermediate class using ext_key_to_me and ext_key_to_remote.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2135,6 +2300,9 @@
   <!-- ########################### /AttributeLinkedSetIndirect ########################### -->
   <!-- ########################### AttributeMetaEnum ########################### -->
   <xs:complexType name="AttributeMetaEnum">
+    <xs:annotation>
+      <xs:documentation>Maps values from other attributes to a common set of styled codes.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2206,6 +2374,9 @@
   <!-- ########################### /AttributeMetaEnum ########################### -->
   <!-- ########################### AttributeObjectKey ########################### -->
   <xs:complexType name="AttributeObjectKey">
+    <xs:annotation>
+      <xs:documentation>Object identifier paired with the class attribute named by class_attcode.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2220,6 +2391,9 @@
   <!-- ########################### /AttributeObjectKey ########################### -->
   <!-- ########################### AttributeOneWayPassword ########################### -->
   <xs:complexType name="AttributeOneWayPassword">
+    <xs:annotation>
+      <xs:documentation>One-way password field with validation and storage options.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2237,6 +2411,9 @@
   <!-- ########################### /AttributeOneWayPassword ########################### -->
   <!-- ########################### AttributePassword ########################### -->
   <xs:complexType name="AttributePassword">
+    <xs:annotation>
+      <xs:documentation>Password field sharing the structural constraints of AttributeString.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeString"/>
     </xs:complexContent>
@@ -2244,6 +2421,9 @@
   <!-- ########################### /AttributePassword ########################### -->
   <!-- ########################### AttributePercentage ########################### -->
   <xs:complexType name="AttributePercentage">
+    <xs:annotation>
+      <xs:documentation>Percentage field with SQL mapping, default and history options.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2260,6 +2440,9 @@
   <!-- ########################### /AttributePercentage ########################### -->
   <!-- ########################### AttributePhoneNumber ########################### -->
   <xs:complexType name="AttributePhoneNumber">
+    <xs:annotation>
+      <xs:documentation>Phone field supporting a validation pattern and dependencies.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2277,6 +2460,9 @@
   <!-- ########################### /AttributePhoneNumber ########################### -->
   <!-- ########################### AttributeRedundancySettings ########################### -->
   <xs:complexType name="AttributeRedundancySettings">
+    <xs:annotation>
+      <xs:documentation>Redundancy rule for a relation neighbour, with a minimum count or percentage.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2326,6 +2512,9 @@
   <!-- ########################### /AttributeRedundancySettings ########################### -->
   <!-- ########################### AttributeStopWatch ########################### -->
   <xs:complexType name="AttributeStopWatch">
+    <xs:annotation>
+      <xs:documentation>Tracks time in selected states and associates thresholds with actions or highlights.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2401,6 +2590,9 @@
   <!-- ########################### /AttributeStopWatch ########################### -->
   <!-- ########################### AttributeString ########################### -->
   <xs:complexType name="AttributeString">
+    <xs:annotation>
+      <xs:documentation>Text field with optional SQL mapping, default, validation pattern and dependencies.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2453,6 +2645,9 @@
   <!-- ########################### /AttributeApplicationLanguage ########################### -->
   <!-- ########################### AttributeSubItem ########################### -->
   <xs:complexType name="AttributeSubItem">
+    <xs:annotation>
+      <xs:documentation>Selects an item such as timespent or 100_deadline from the field named by target_attcode.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2487,6 +2682,9 @@
   <!-- ########################### /AttributeSubItem ########################### -->
   <!-- ########################### AttributeTagSet ########################### -->
   <xs:complexType name="AttributeTagSet">
+    <xs:annotation>
+      <xs:documentation>Set of tags with optional limits on item count and tag code length.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2502,6 +2700,9 @@
   <!-- ########################### /AttributeTagSet ########################### -->
   <!-- ########################### AttributeText ########################### -->
   <xs:complexType name="AttributeText">
+    <xs:annotation>
+      <xs:documentation>Multiline field with editor dimensions and text or html format.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2544,6 +2745,9 @@
   <!-- ########################### /AttributeOQL ########################### -->
   <!-- ########################### AttributeLongText ########################### -->
   <xs:complexType name="AttributeLongText">
+    <xs:annotation>
+      <xs:documentation>Long text field with editor dimensions and optional tracking.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2562,6 +2766,9 @@
   <!-- ########################### /AttributeLongText ########################### -->
   <!-- ########################### AttributeURL ########################### -->
   <xs:complexType name="AttributeURL">
+    <xs:annotation>
+      <xs:documentation>Link field with optional target and validation pattern.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="AttributeDefinition">
         <xs:all>
@@ -2579,6 +2786,9 @@
   </xs:complexType>
   <!-- ########################### /AttributeURL ########################### -->
   <xs:complexType name="File">
+    <xs:annotation>
+      <xs:documentation>Identified embedded file with optional name, media type, data and dimensions.</xs:documentation>
+    </xs:annotation>
     <xs:all>
       <xs:element name="name" type="alteredString" minOccurs="0"/>
       <xs:element name="mime_type" type="alteredString" minOccurs="0"/>
@@ -2592,9 +2802,15 @@
          ########################### Menu ###########################
          ############################################################ -->
   <xs:complexType name="MenuNode" abstract="true">
+    <xs:annotation>
+      <xs:documentation>Abstract menu base. Supply an id and select a concrete menu using xsi:type.</xs:documentation>
+    </xs:annotation>
     <xs:attributeGroup ref="alteredIdNode"/>
   </xs:complexType>
   <xs:complexType name="MenuEnableActionEnumeration">
+    <xs:annotation>
+      <xs:documentation>Permission check for a read, modify or delete operation, including bulk variants.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="alteredString">
         <xs:enumeration value="UR_ACTION_READ"/>
@@ -2607,6 +2823,9 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="MenuEnablePermissionEnumeration">
+    <xs:annotation>
+      <xs:documentation>Expected permission result for enabling a menu entry.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="alteredString">
         <xs:enumeration value="UR_ALLOWED_NO"/>
@@ -2615,6 +2834,9 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="zeroOrOneEnumeration">
+    <xs:annotation>
+      <xs:documentation>Numeric flag accepting only the strings 0 and 1, with optional delta metadata.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:restriction base="alteredString">
         <xs:enumeration value="0"/>
@@ -2623,6 +2845,9 @@
     </xs:simpleContent>
   </xs:complexType>
   <xs:simpleType name="MenuAutoReloadEnumeration">
+    <xs:annotation>
+      <xs:documentation>Menu refresh setting, one of none, standard or fast.</xs:documentation>
+    </xs:annotation>
     <xs:union memberTypes="xs:nonNegativeInteger">
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2634,6 +2859,9 @@
     </xs:union>
   </xs:simpleType>
   <xs:complexType name="alteredMenuAutoReloadEnumeration">
+    <xs:annotation>
+      <xs:documentation>Menu refresh setting with delta attributes for changing an existing entry.</xs:documentation>
+    </xs:annotation>
     <xs:simpleContent>
       <xs:extension base="MenuAutoReloadEnumeration">
         <xs:attributeGroup ref="alteredNode"/>
@@ -2642,6 +2870,9 @@
   </xs:complexType>
   <!-- ########################### MenuGroup ########################### -->
   <xs:complexType name="MenuGroup">
+    <xs:annotation>
+      <xs:documentation>Groups related menu entries under a common id with optional icon styling.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2666,6 +2897,9 @@
   <!-- ########################### /MenuGroup ########################### -->
   <!-- ########################### DashboardMenuNode ########################### -->
   <xs:complexType name="DashboardMenuNode">
+    <xs:annotation>
+      <xs:documentation>Provides a dashboard definition with layout, cells and dashlets or a definition file.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2726,6 +2960,9 @@
   <!-- ########################### /DashboardMenuNode ########################### -->
   <!-- ########################### NewObjectMenuNode ########################### -->
   <xs:complexType name="NewObjectMenuNode">
+    <xs:annotation>
+      <xs:documentation>Menu entry for creating an object of the specified class.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2744,6 +2981,9 @@
   <!-- ########################### /NewObjectMenuNode ########################### -->
   <!-- ########################### SearchMenuNode ########################### -->
   <xs:complexType name="SearchMenuNode">
+    <xs:annotation>
+      <xs:documentation>Menu entry for opening a class search under a parent menu.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2762,6 +3002,9 @@
   <!-- ########################### /SearchMenuNode ########################### -->
   <!-- ########################### TemplateMenuNode ########################### -->
   <xs:complexType name="TemplateMenuNode">
+    <xs:annotation>
+      <xs:documentation>Template-based menu entry. Check template_file behavior for the target iTop version.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2780,6 +3023,9 @@
   <!-- ########################### /TemplateMenuNode ########################### -->
   <!-- ########################### OQLMenuNode ########################### -->
   <xs:complexType name="OQLMenuNode">
+    <xs:annotation>
+      <xs:documentation>Query menu supporting search flags and automatic reload settings.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2801,6 +3047,9 @@
   <!-- ########################### /OQLMenuNode ########################### -->
   <!-- ########################### WebPageMenuNode ########################### -->
   <xs:complexType name="WebPageMenuNode">
+    <xs:annotation>
+      <xs:documentation>URL menu entry with an option to open a new window.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2824,6 +3073,9 @@
   <!-- ########################### /WebPageMenuNode ########################### -->
   <!-- ########################### ShortcutContainerMenuNode ########################### -->
   <xs:complexType name="ShortcutContainerMenuNode">
+    <xs:annotation>
+      <xs:documentation>Container for shortcuts under a parent menu.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="MenuNode">
         <xs:all>
@@ -2852,6 +3104,9 @@
   <!-- ########################### /Dashlet ########################### -->
   <!-- ########################### DashletBadge ########################### -->
   <xs:complexType name="DashletBadge">
+    <xs:annotation>
+      <xs:documentation>Dashboard badge for a class at the specified rank.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="Dashlet">
         <xs:all>
@@ -2864,6 +3119,9 @@
   <!-- ########################### /DashletBadge ########################### -->
   <!-- ########################### DashletBadge ########################### -->
   <xs:complexType name="DashletEmptyCell">
+    <xs:annotation>
+      <xs:documentation>Ranked placeholder for an empty dashboard cell.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="Dashlet">
         <xs:all>
@@ -2875,6 +3133,9 @@
   <!-- ########################### /DashletBadge ########################### -->
   <!-- ########################### DashletPlainText ########################### -->
   <xs:complexType name="DashletPlainText">
+    <xs:annotation>
+      <xs:documentation>Ranked text block for a dashboard.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="Dashlet">
         <xs:all>
@@ -2887,6 +3148,9 @@
   <!-- ########################### /DashletPlainText ########################### -->
   <!-- ########################### DashletHeaderDynamic ########################### -->
   <xs:complexType name="DashletHeaderDynamic">
+    <xs:annotation>
+      <xs:documentation>Dashboard header with a query and grouping options.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="Dashlet">
         <xs:all>
@@ -2904,6 +3168,9 @@
   <!-- ########################### /DashletHeaderDynamic ########################### -->
   <!-- ########################### DashletGroupBy ########################### -->
   <xs:complexType name="DashletGroupBy">
+    <xs:annotation>
+      <xs:documentation>Groups query results by an attribute with aggregation, ordering and display options.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="Dashlet">
         <xs:all>
@@ -2934,6 +3201,9 @@
   <!-- ########################### /DashletGroupBy ########################### -->
   <!-- ########################### DashletGroupByBars ########################### -->
   <xs:complexType name="DashletGroupByBars">
+    <xs:annotation>
+      <xs:documentation>Bar chart specialization of the grouped query dashlet.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="DashletGroupBy"/>
     </xs:complexContent>
@@ -2941,6 +3211,9 @@
   <!-- ########################### /DashletGroupByBars ########################### -->
   <!-- ########################### DashletGroupByPie ########################### -->
   <xs:complexType name="DashletGroupByPie">
+    <xs:annotation>
+      <xs:documentation>Pie chart specialization of the grouped query dashlet.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="DashletGroupBy"/>
     </xs:complexContent>
@@ -2948,6 +3221,9 @@
   <!-- ########################### /DashletGroupByPie ########################### -->
   <!-- ########################### DashletGroupByTable ########################### -->
   <xs:complexType name="DashletGroupByTable">
+    <xs:annotation>
+      <xs:documentation>Table specialization of the grouped query dashlet.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="DashletGroupBy"/>
     </xs:complexContent>
@@ -2955,6 +3231,9 @@
   <!-- ########################### /DashletGroupByTable ########################### -->
   <!-- ########################### DashletHeaderStatic ########################### -->
   <xs:complexType name="DashletHeaderStatic">
+    <xs:annotation>
+      <xs:documentation>Dashboard heading with title, subtitle and icon.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="Dashlet">
         <xs:all>
@@ -2969,6 +3248,9 @@
   <!-- ########################### /DashletHeaderStatic ########################### -->
   <!-- ########################### DashletObjectList ########################### -->
   <xs:complexType name="DashletObjectList">
+    <xs:annotation>
+      <xs:documentation>Dashboard list of query results with a menu option.</xs:documentation>
+    </xs:annotation>
     <xs:complexContent>
       <xs:extension base="Dashlet">
         <xs:all>

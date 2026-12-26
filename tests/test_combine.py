@@ -28,12 +28,14 @@ def test_repository_schema_can_be_combined_and_validated(
     assert not etree.parse(str(output)).getroot().findall(INCLUDE_TAG)
 
 
-def test_combined_output_is_reproducible(repository_root: Path, tmp_path: Path) -> None:
+def test_combined_output_is_reproducible(
+    repository_root: Path, tmp_path: Path, version: str
+) -> None:
     first_output = tmp_path / "first.xsd"
     second_output = tmp_path / "second.xsd"
 
-    combine_schema(repository_root / "3.3" / "itop_design.xsd", first_output)
-    combine_schema(repository_root / "3.3" / "itop_design.xsd", second_output)
+    combine_schema(repository_root / version / "itop_design.xsd", first_output)
+    combine_schema(repository_root / version / "itop_design.xsd", second_output)
 
     assert first_output.read_bytes() == second_output.read_bytes()
 
@@ -232,6 +234,23 @@ def test_invalid_result_does_not_replace_existing_output(tmp_path: Path) -> None
         combine_schema(invalid_schema, output)
 
     assert output.read_text(encoding="utf-8") == "existing output"
+
+
+def test_temporary_file_failure_preserves_destination(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "input.xsd"
+    source.write_text(_empty_schema(), encoding="utf-8")
+    destination = tmp_path / "combined.xsd"
+    destination.write_text("existing output", encoding="utf-8")
+
+    def deny_creation(**_options: object) -> None:
+        raise PermissionError("cannot create temporary file")
+
+    monkeypatch.setattr("itop_schema.combine.tempfile.NamedTemporaryFile", deny_creation)
+    with pytest.raises(PermissionError, match="cannot create temporary file"):
+        combine_schema(source, destination)
+    assert destination.read_text(encoding="utf-8") == "existing output"
 
 
 def test_cli_returns_failure_for_missing_input(

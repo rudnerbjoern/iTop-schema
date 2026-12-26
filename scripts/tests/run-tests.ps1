@@ -57,6 +57,7 @@ try {
         throw "PSScriptAnalyzer $powerShellAnalyzerVersion is not installed. Run prepare-tests.ps1 first."
     }
     Import-Module PSScriptAnalyzer -RequiredVersion $powerShellAnalyzerVersion
+    Write-Host "Running PSScriptAnalyzer $powerShellAnalyzerVersion on $powerShellScripts"
 
     $analysisResults = @(
         Invoke-ScriptAnalyzer -Path $powerShellScripts -Recurse -Settings $powerShellAnalyzerSettings
@@ -66,6 +67,7 @@ try {
         throw "PSScriptAnalyzer reported $($analysisResults.Count) issue(s)."
     }
 
+    Write-Host "PSScriptAnalyzer found no issues."
     $pytestArguments = @(
         "-m", "pytest",
         "--cov=itop_schema",

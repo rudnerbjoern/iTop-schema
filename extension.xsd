@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
 	<xs:element name="extension">
+		<xs:annotation>
+			<xs:documentation>Extension manifest with ordered metadata. If present, format must be 1.0.</xs:documentation>
+		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="extension_code" type="xs:string" />
@@ -10,6 +13,9 @@
 				<xs:element name="description" type="xs:string" />
 				<xs:element name="version" type="xs:token" />
 				<xs:element name="modules" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>Supply one or more module id and version pairs. The optional type attribute must be array.</xs:documentation>
+					</xs:annotation>
 					<xs:complexType>
 						<xs:sequence maxOccurs="unbounded">
 							<xs:element name="module">

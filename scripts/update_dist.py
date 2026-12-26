@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+"""Regenerate the distributions listed in the repository schema registry."""
+
 import argparse
 import json
 import sys
@@ -12,6 +14,11 @@ from itop_schema.combine import combine_schema
 
 
 def load_schema_versions(config_path: Path) -> tuple[str, ...]:
+    """Read config_path and return supported then development versions as a tuple.
+
+    Raise OSError on read errors and ValueError for malformed JSON, invalid
+    version lists, duplicate entries or an empty combined list.
+    """
     raw_config: object = json.loads(config_path.read_text(encoding="utf-8"))
     if not isinstance(raw_config, dict):
         raise ValueError(f"Expected an object in {config_path}")
@@ -33,6 +40,11 @@ def load_schema_versions(config_path: Path) -> tuple[str, ...]:
 
 
 def update_distributions(repository_root: Path) -> tuple[Path, ...]:
+    """Build all schemas under repository_root and return their output paths.
+
+    Propagate OSError, ValueError and etree.LxmlError from registry loading
+    or combination. Earlier writes remain if a later build fails.
+    """
     versions = load_schema_versions(repository_root / "schemas.json")
     outputs: list[Path] = []
     for version in versions:
@@ -43,6 +55,7 @@ def update_distributions(repository_root: Path) -> tuple[Path, ...]:
 
 
 def create_argument_parser() -> argparse.ArgumentParser:
+    """Return a parser for the repository root, defaulting to the current directory."""
     parser = argparse.ArgumentParser(description="Update all configured distribution schemas.")
     parser.add_argument(
         "--repository-root",
@@ -54,6 +67,11 @@ def create_argument_parser() -> argparse.ArgumentParser:
 
 
 def main(arguments: list[str] | None = None) -> int:
+    """Run the command with arguments or the process arguments when None.
+
+    Return 0 on success or 1 after reporting a processing error to stderr.
+    Argument parsing raises SystemExit for help or invalid usage.
+    """
     repository_root = create_argument_parser().parse_args(arguments).repository_root.resolve()
     try:
         outputs = update_distributions(repository_root)
